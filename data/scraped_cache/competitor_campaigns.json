@@ -1,0 +1,390 @@
+{
+  "scraped_at": "2026-04-30T07:25:27.631154",
+  "lookback_days": 60,
+  "date_from": "2026-03-01",
+  "date_to": "2026-04-30",
+  "total_campaigns": 19,
+  "scrape_log": {
+    "Claude": {
+      "status": "live",
+      "count": 2,
+      "source": "web"
+    },
+    "ChatGPT": {
+      "status": "mock_fallback",
+      "count": 3,
+      "source": "mock"
+    },
+    "Gemini": {
+      "status": "live",
+      "count": 12,
+      "source": "web"
+    },
+    "Perplexity": {
+      "status": "mock_fallback",
+      "count": 2,
+      "source": "mock"
+    }
+  },
+  "by_threat": {
+    "CRITICAL": 2,
+    "HIGH": 6,
+    "MEDIUM": 9,
+    "LOW": 2
+  },
+  "by_competitor": {
+    "Claude": 2,
+    "ChatGPT": 3,
+    "Gemini": 12,
+    "Perplexity": 2
+  },
+  "campaigns": [
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "10 more announcements from Google Workspace at Cloud Next ‘26",
+      "detail": "By Yulie Kwon Kim • 5-minute read",
+      "target_need_states": [
+        "Meeting & Collaboration Intelligence",
+        "Communication & Email Automation",
+        "Code Generation & Development"
+      ],
+      "threat_level": "CRITICAL",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Workspace product update directly competes with Microsoft 365 Copilot features covering Meeting & Collaboration Intelligence, Communication & Email Automation",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Enterprise Campaign",
+      "headline": "Workspace Drop: New easy ways to create and share videos with AI in Google Vids",
+      "detail": "By The Google Workspace Team  • 3-minute read",
+      "target_need_states": [
+        "Meeting & Collaboration Intelligence",
+        "Communication & Email Automation",
+        "Content Creation"
+      ],
+      "threat_level": "CRITICAL",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Workspace product update directly competes with Microsoft 365 Copilot features covering Meeting & Collaboration Intelligence, Communication & Email Automation",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "AI Impact Summit 2026: How we’re partnering to make AI work for everyone",
+      "detail": "An overview of Google’s new global partnerships and funding announcements at the AI Impact Summit in India.",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "HIGH",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "Find out what’s new in the Gemini app in April's Gemini Drop.",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "HIGH",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live Google/Gemini update targeting the same user base as Microsoft Copilot (Content Creation)",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "New ways to create personalized images in the Gemini app",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "HIGH",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "10 must-see sessions at Cloud Next 2026",
+      "detail": "By Derek Snyder • 3-minute read",
+      "target_need_states": [
+        "Code Generation & Development"
+      ],
+      "threat_level": "HIGH",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Workspace product update directly competes with Microsoft 365 Copilot features covering Code Generation & Development",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "ChatGPT",
+      "vendor": "OpenAI",
+      "campaign_type": "Feature Launch",
+      "headline": "ChatGPT Advanced Data Analysis — live Excel uploads with automated formula generation and charts",
+      "detail": "Direct attack on Microsoft Copilot for Excel — formula generation, pivot tables, chart output with no M365 required.",
+      "target_need_states": [
+        "Data Analysis & Insights"
+      ],
+      "threat_level": "HIGH",
+      "offer": "ChatGPT Plus 50% off first 3 months — $10/month",
+      "channel": "Product page + Twitter + Email",
+      "microsoft_risk": "Feature parity attack on Copilot for Excel. Cheaper and no M365 required.",
+      "date": "2026-04-27",
+      "source": "openai.com/blog",
+      "days_ago": 3
+    },
+    {
+      "competitor": "ChatGPT",
+      "vendor": "OpenAI",
+      "campaign_type": "Comparison Campaign",
+      "headline": "Why 50,000 teams switched from Microsoft Copilot to ChatGPT — new case study series",
+      "detail": "Direct comparison campaign with case studies from companies switching from Microsoft Copilot, citing better output quality and lower total cost.",
+      "target_need_states": [
+        "Content Creation",
+        "Communication & Email Automation",
+        "Data Analysis & Insights"
+      ],
+      "threat_level": "HIGH",
+      "offer": "Free migration support + 60-day trial for Microsoft Copilot users",
+      "channel": "LinkedIn ads + Google ads on Microsoft Copilot alternative keywords",
+      "microsoft_risk": "Directly poaching Microsoft customers. Bidding on Microsoft Copilot alternative paid search keywords.",
+      "date": "2026-03-20",
+      "source": "openai.com/blog",
+      "days_ago": 41
+    },
+    {
+      "competitor": "Claude",
+      "vendor": "Anthropic",
+      "campaign_type": "Feature Launch",
+      "headline": "Psychology 101 comprehensive study guide",
+      "detail": "Meeting times:MWF 10:10-11:00 AM, Lab Tuesdays 2:00-4:50 PMOffice hours:Tuesdays 1-3 PM, Thursdays 11 AM-1 PM",
+      "target_need_states": [
+        "Meeting & Collaboration Intelligence"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Anthropic product update targeting Microsoft Copilot users in Meeting & Collaboration Intelligence",
+      "date": "2026-04-30",
+      "source": "https://www.anthropic.com/claude",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "You can now easily generate files in Gemini.",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "Our new study explores how AI can reduce the climate impact of air travel.",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "What chess can teach leaders about AI enablement",
+      "detail": "By Pat McCarthy • 4-minute read",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "Scale AI adoption with AI Boost Bootcamp",
+      "detail": "By Deanne Chen • 2-minute read",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Developer Campaign",
+      "headline": "Docusign rapidly scales its AI strategy by enabling its global workforce with Gemini",
+      "detail": "By Shivi Singh Verma • 4-minute read",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Google Gemini AI capability overlaps with Microsoft Copilot for Content Creation",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Perplexity",
+      "vendor": "Perplexity AI",
+      "campaign_type": "Feature Launch",
+      "headline": "Perplexity Pro — PubMed, arXiv, Semantic Scholar native integration for research teams",
+      "detail": "Native integrations with academic databases directly addressing the gap Microsoft Copilot survey respondents identified as top pain point.",
+      "target_need_states": [
+        "Research Assistance"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Annual plan 30% discount for academic institutions — $120/year",
+      "channel": "Academic email + Twitter research community + LinkedIn",
+      "microsoft_risk": "Filling the research gap Microsoft Copilot survey respondents flagged as top pain.",
+      "date": "2026-04-22",
+      "source": "blog.perplexity.ai",
+      "days_ago": 8
+    },
+    {
+      "competitor": "ChatGPT",
+      "vendor": "OpenAI",
+      "campaign_type": "Enterprise Campaign",
+      "headline": "ChatGPT Enterprise — SOC 2 Type II, no training on your data, custom GPTs for internal tools",
+      "detail": "OpenAI expanded enterprise compliance certifications and launched custom GPT builder, targeting Microsoft enterprise security argument.",
+      "target_need_states": [
+        "Code Generation & Development",
+        "Document Intelligence",
+        "Customer Service Automation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Enterprise demo + 30-day pilot program",
+      "channel": "LinkedIn + Sales outreach + Industry events",
+      "microsoft_risk": "Eroding Microsoft enterprise security advantage — OpenAI matching compliance claims.",
+      "date": "2026-04-05",
+      "source": "openai.com/blog",
+      "days_ago": 25
+    },
+    {
+      "competitor": "Perplexity",
+      "vendor": "Perplexity AI",
+      "campaign_type": "Enterprise Campaign",
+      "headline": "Perplexity Enterprise Pro — internal knowledge base + real-time web grounding for knowledge workers",
+      "detail": "Enterprise tier combining internal document search with real-time web research, positioning as smarter alternative to Microsoft Copilot for knowledge workers.",
+      "target_need_states": [
+        "Research Assistance",
+        "Document Intelligence",
+        "Data Analysis & Insights"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Enterprise pilot — 25 seats free for 60 days",
+      "channel": "LinkedIn + Direct sales + Product Hunt",
+      "microsoft_risk": "Targeting knowledge workers who use Copilot for research and document analysis.",
+      "date": "2026-03-17",
+      "source": "blog.perplexity.ai",
+      "days_ago": 44
+    },
+    {
+      "competitor": "Claude",
+      "vendor": "Anthropic",
+      "campaign_type": "Enterprise Campaign",
+      "headline": "Adaptive business model framework for shifting consumer behavior patterns post-2024",
+      "detail": "The business landscape in 2025 is characterized by permanent disruption, where traditional consumer behavior models no longer apply. What once seemed like short-term adaptations born of the COVID-19 pandemic have solidified into lasting behavioral ch",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Anthropic product update targeting Microsoft Copilot users in Content Creation",
+      "date": "2026-04-30",
+      "source": "https://www.anthropic.com/claude",
+      "scraped": true,
+      "days_ago": 0
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "Building superconducting and neutral atom quantum computers",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live Google/Gemini update targeting the same user base as Microsoft Copilot (Content Creation)",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "days_ago": 0
+    }
+  ]
+}

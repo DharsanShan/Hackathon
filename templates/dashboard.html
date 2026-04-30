@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Microsoft Conquest Agent — CXO Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A1628;--panel:#071020;--card:#0F2040;--card2:#162A50;
+  --border:#1A3A6A;--ms-blue:#00A4EF;--ms-green:#7FBA00;
+  --ms-orange:#F25022;--ms-yellow:#FFB900;--purple:#7C3AED;
+  --teal:#00B4D8;--amber:#F59E0B;--red:#EF4444;--green:#10B981;
+  --text:#E8F0FE;--muted:#7A9CC0;--dim:#2A4A7A;--radius:10px;
+}
+*{scrollbar-width:thin;scrollbar-color:var(--border) var(--panel)}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;min-height:100vh}
+
+/* topbar */
+.topbar{background:var(--panel);border-bottom:1px solid var(--border);height:56px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.ms-squares{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px}
+.ms-squares span{border-radius:1px}
+.brand{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+.brand em{color:var(--ms-blue);font-style:normal}
+.tagline{font-size:11px;color:var(--muted);border-left:1px solid var(--border);padding-left:14px;margin-left:4px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.live-indicator{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);font-weight:600}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.cxo-badge{background:var(--ms-blue);color:#000;font-size:10px;font-weight:800;padding:4px 12px;border-radius:20px;letter-spacing:1.5px}
+
+/* layout */
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:230px;min-width:230px;background:var(--panel);border-right:1px solid var(--border);padding:12px 0;display:flex;flex-direction:column}
+.nav-section{font-size:9px;letter-spacing:2.5px;color:var(--dim);padding:14px 20px 5px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 20px;font-size:12.5px;color:var(--muted);cursor:pointer;transition:all .15s;border-left:2px solid transparent;user-select:none}
+.nav-item:hover{color:var(--text);background:rgba(0,164,239,.06)}
+.nav-item.active{color:var(--ms-blue);background:rgba(0,164,239,.1);border-left-color:var(--ms-blue)}
+.nav-icon{font-size:14px;width:18px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.nav-badge.warn{background:var(--amber)}
+
+/* content */
+.content{flex:1;padding:22px 26px;overflow-y:auto}
+.section{display:none}.section.active{display:block}
+.page-header{margin-bottom:20px}
+.page-title{font-size:20px;font-weight:700;color:var(--text)}
+.page-sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* kpi */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--ms-blue))}
+.kpi-label{font-size:9.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:800;color:var(--accent,var(--ms-blue));line-height:1}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:5px}
+
+/* cards */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.card-action{font-size:10px;color:var(--ms-blue);cursor:pointer}
+
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap;font-weight:600}
+td{padding:9px 10px;border-bottom:1px solid rgba(26,58,106,.35);vertical-align:middle}
+tr:hover td{background:rgba(0,164,239,.04)}
+tr:last-child td{border-bottom:none}
+
+/* badges */
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9.5px;font-weight:700}
+.b-critical{background:rgba(239,68,68,.2);color:#F87171}
+.b-high{background:rgba(239,68,68,.15);color:var(--red)}
+.b-medium{background:rgba(245,158,11,.15);color:var(--amber)}
+.b-low{background:rgba(16,185,129,.15);color:var(--green)}
+.b-none{background:rgba(122,156,192,.1);color:var(--muted)}
+.b-blue{background:rgba(0,164,239,.15);color:var(--ms-blue)}
+.b-purple{background:rgba(124,58,237,.15);color:var(--purple)}
+
+.channel-pill{display:inline-flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:2px 9px;font-size:10px;color:var(--muted)}
+
+/* score bar */
+.score-wrap{display:flex;align-items:center;gap:6px}
+.score-bar{width:55px;height:4px;background:var(--border);border-radius:2px;flex-shrink:0}
+.score-fill{height:100%;border-radius:2px}
+
+/* campaign cards */
+.camp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.camp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;border-left:3px solid var(--border)}
+.camp-card.CRITICAL{border-left-color:var(--red)}
+.camp-card.HIGH{border-left-color:var(--amber)}
+.camp-card.MEDIUM{border-left-color:var(--ms-blue)}
+.comp-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.comp-type{font-size:9.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.comp-headline{font-size:12px;color:var(--text);line-height:1.5;margin-bottom:8px}
+.comp-offer{font-size:11px;color:var(--ms-green);margin-bottom:6px}
+.comp-ns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ns-tag{background:rgba(0,164,239,.12);color:var(--ms-blue);font-size:9.5px;padding:1px 7px;border-radius:10px;border:1px solid rgba(0,164,239,.2)}
+
+/* need state cards */
+.ns-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ns-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.ns-name{font-size:11px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.3}
+.ns-count{font-size:22px;font-weight:800;color:var(--ms-blue)}
+.ns-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.ns-risk-bar{height:3px;background:var(--border);border-radius:2px;margin-top:8px}
+.ns-risk-fill{height:100%;border-radius:2px;background:var(--ms-blue)}
+
+/* generate */
+.gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+select,button{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit;outline:none}
+select:focus{border-color:var(--ms-blue)}
+.btn-primary{background:var(--ms-blue);color:#000;font-weight:700;border:none;padding:8px 18px}
+.btn-primary:hover{opacity:.9}
+.prompt-box{background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.2);border-radius:8px;padding:13px;font-size:11px;color:var(--muted);line-height:1.6;white-space:pre-wrap;min-height:120px;max-height:280px;overflow-y:auto}
+.output-box{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:12.5px;color:var(--text);line-height:1.75;white-space:pre-wrap;min-height:120px;max-height:280px;overflow-y:auto}
+.box-label{font-size:9px;letter-spacing:1.8px;font-weight:700;text-transform:uppercase;margin-bottom:7px}
+.box-label.purple{color:var(--purple)}.box-label.blue{color:var(--ms-blue)}
+.select-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--card2);border-radius:5px;font-size:11px}
+.detail-key{color:var(--muted)}.detail-val{color:var(--text);font-weight:600}
+
+/* exec */
+.exec-box{background:var(--panel);border:1px solid var(--ms-blue);border-radius:8px;padding:20px;font-size:13px;color:var(--text);line-height:1.85;white-space:pre-wrap;min-height:100px}
+
+/* loader */
+.loader{display:inline-block;width:12px;height:12px;border:2px solid var(--border);border-top-color:var(--ms-blue);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+canvas{max-height:210px}
+
+/* comp icons */
+.comp-icon-lg{font-size:28px}
+.threat-bar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-top:8px}
+.threat-fill{height:100%;border-radius:2px}
+.CRITICAL .threat-fill{background:var(--red);width:100%}
+.HIGH .threat-fill{background:var(--amber);width:75%}
+.MEDIUM .threat-fill{background:var(--ms-blue);width:45%}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="ms-squares">
+      <span style="background:#F25022"></span><span style="background:#7FBA00"></span>
+      <span style="background:#00A4EF"></span><span style="background:#FFB900"></span>
+    </div>
+    <div class="brand"><em>Microsoft</em> Conquest Agent</div>
+    <div class="tagline">Need State Intelligence · Competitor Signals · Automated Retention</div>
+  </div>
+  <div class="topbar-right">
+    <div class="live-indicator"><div class="live-dot"></div>LIVE</div>
+    <div class="cxo-badge">CXO DASHBOARD</div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="nav-section">Overview</div>
+  <div class="nav-item active" onclick="nav(this,'overview')"><span class="nav-icon">📊</span>Executive Overview</div>
+
+  <div class="nav-section">Intelligence</div>
+  <div class="nav-item" onclick="nav(this,'needstates')"><span class="nav-icon">🧠</span>Need State Analysis</div>
+  <div class="nav-item" onclick="nav(this,'campaigns')"><span class="nav-icon">🔍</span>Competitor Campaigns<span class="nav-badge warn" id="camp-badge">—</span></div>
+  <div class="nav-item" onclick="nav(this,'users')"><span class="nav-icon">🎯</span>At-Risk Users<span class="nav-badge" id="risk-badge">—</span></div>
+
+  <div class="nav-section">Agents</div>
+  <div class="nav-item" onclick="nav(this,'generate')"><span class="nav-icon">✍️</span>Content Generator</div>
+  <div class="nav-item" onclick="nav(this,'summary')"><span class="nav-icon">📋</span>Executive Summary</div>
+
+  <div class="nav-section">Analytics</div>
+  <div class="nav-item" onclick="nav(this,'surveys')"><span class="nav-icon">📝</span>Survey Insights</div>
+</div>
+
+<!-- MAIN -->
+<div class="content">
+
+<!-- ═══ OVERVIEW ═══ -->
+<div id="sec-overview" class="section active">
+  <div class="page-header">
+    <div class="page-title">Executive Overview</div>
+    <div class="page-sub">Microsoft Copilot customer retention intelligence · Local data + live competitor scraping</div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi" style="--accent:var(--red)"><div class="kpi-label">Customers at Risk</div><div class="kpi-value" id="kpi-risk">—</div><div class="kpi-sub">Churn score ≥ 40</div></div>
+    <div class="kpi" style="--accent:var(--amber)"><div class="kpi-label">Campaign-Targeted</div><div class="kpi-value" id="kpi-targeted">—</div><div class="kpi-sub">Active competitor campaigns</div></div>
+    <div class="kpi" style="--accent:var(--ms-blue)"><div class="kpi-label">ARR at Risk</div><div class="kpi-value" id="kpi-arr">—</div><div class="kpi-sub">Annual exposure</div></div>
+    <div class="kpi" style="--accent:var(--ms-green)"><div class="kpi-label">Save Potential</div><div class="kpi-value" id="kpi-save">—</div><div class="kpi-sub">At 40% retention</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="card-hdr"><div class="card-title">Need State Distribution</div></div><canvas id="nsChart"></canvas></div>
+    <div class="card"><div class="card-hdr"><div class="card-title">Competitor Threat Coverage</div></div><canvas id="compChart"></canvas></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="card-hdr"><div class="card-title">Budget Allocation Recommendation</div></div><canvas id="budgetChart"></canvas></div>
+    <div class="card"><div class="card-hdr"><div class="card-title">AI Maturity Distribution</div></div><canvas id="maturityChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">Top 5 Priority Accounts</div><div class="card-action" onclick="nav(document.querySelector('[onclick*=users]'),'users')">View all →</div></div>
+    <div class="tw"><table><thead><tr><th>Company</th><th>Need State</th><th>Churn Score</th><th>MRR</th><th>Top Threat</th><th>Campaigns</th><th>Priority</th></tr></thead>
+    <tbody id="top-tbl"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ NEED STATES ═══ -->
+<div id="sec-needstates" class="section">
+  <div class="page-header">
+    <div class="page-title">Need State Analysis</div>
+    <div class="page-sub">Customer needs identified from local product usage data + survey responses — runs BEFORE competitor analysis</div>
+  </div>
+  <div class="ns-grid" id="ns-cards"></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">All Customers — Need State Profile</div>
+      <input id="ns-search" placeholder="Search company..." style="background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:5px 10px;font-size:11px;color:var(--text);outline:none" oninput="filterNS(this.value)"/>
+    </div>
+    <div class="tw"><table><thead><tr><th>ID</th><th>Company</th><th>Industry</th><th>Primary Need State</th><th>All Need States</th><th>AI Maturity</th><th>Switching Intent</th><th>Satisfaction</th><th>MRR</th></tr></thead>
+    <tbody id="ns-tbl"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ CAMPAIGNS ═══ -->
+<div id="sec-campaigns" class="section">
+  <div class="page-header">
+    <div class="page-title">Competitor Campaign Intelligence</div>
+    <div class="page-sub">Live-scraped from Claude · ChatGPT · Gemini · Perplexity — fallback to mock when blocked</div>
+  </div>
+  <div class="camp-grid" id="camp-cards"></div>
+</div>
+
+<!-- ═══ USERS ═══ -->
+<div id="sec-users" class="section">
+  <div class="page-header">
+    <div class="page-title">At-Risk Users</div>
+    <div class="page-sub">Customers ranked by churn score · Campaign-targeted users flagged</div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">At-Risk Cohort — Ranked by ROI Impact</div>
+      <input id="user-search" placeholder="Search..." style="background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:5px 10px;font-size:11px;color:var(--text);outline:none" oninput="filterUsers(this.value)"/>
+    </div>
+    <div class="tw"><table><thead><tr><th>ID</th><th>Company</th><th>Need State</th><th>Plan</th><th>Churn Score</th><th>MRR</th><th>Top Threat</th><th>Campaigns</th><th>Switch Intent</th><th>Action</th></tr></thead>
+    <tbody id="users-tbl"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ GENERATE ═══ -->
+<div id="sec-generate" class="section">
+  <div class="page-header">
+    <div class="page-title">Automated Content Generator</div>
+    <div class="page-sub">Prompts auto-built from need state + competitor campaign + survey data. Zero human prompt writing.</div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-hdr"><div class="card-title">Select Target</div></div>
+    <div class="select-row">
+      <select id="sel-cust" style="min-width:300px" onchange="showCustDetail(this.value)"><option value="">— Select at-risk customer —</option></select>
+      <select id="sel-chan">
+        <option value="">Use recommended channel</option>
+        <option value="teams_message">💬 Teams Message</option>
+        <option value="email">📧 Email</option>
+        <option value="linkedin">💼 LinkedIn</option>
+        <option value="push">🔔 Push</option>
+        <option value="sms">📱 SMS</option>
+        <option value="paid_retargeting">🎯 Retargeting</option>
+      </select>
+      <button class="btn-primary" onclick="doGenerate()">Generate Content <span id="gen-loader" class="loader hidden"></span></button>
+    </div>
+    <div id="cust-detail" class="hidden">
+      <div style="font-size:9px;letter-spacing:2px;color:var(--ms-blue);font-weight:700;margin-bottom:7px">CUSTOMER PROFILE + THREAT CONTEXT</div>
+      <div class="detail-grid" id="cust-detail-grid"></div>
+    </div>
+  </div>
+  <div class="gen-grid">
+    <div class="card">
+      <div class="box-label purple">⚙ Auto-Generated Prompt</div>
+      <div class="prompt-box" id="prompt-out">Select a customer — the agent will auto-construct a prompt from need state + competitor threat + survey data.</div>
+    </div>
+    <div class="card">
+      <div class="box-label blue">✦ Generated Retention Content</div>
+      <div class="output-box" id="content-out">Personalised Microsoft Copilot retention content will appear here.</div>
+    </div>
+  </div>
+  <div class="grid-4 hidden" id="gen-meta">
+    <div class="kpi" style="--accent:var(--ms-blue)"><div class="kpi-label">Channel</div><div class="kpi-value" id="m-chan" style="font-size:16px">—</div></div>
+    <div class="kpi" style="--accent:var(--red)"><div class="kpi-label">Churn Score</div><div class="kpi-value" id="m-score">—</div></div>
+    <div class="kpi" style="--accent:var(--amber)"><div class="kpi-label">MRR</div><div class="kpi-value" id="m-mrr" style="font-size:20px">—</div></div>
+    <div class="kpi" style="--accent:var(--purple)"><div class="kpi-label">Top Threat</div><div class="kpi-value" id="m-threat" style="font-size:16px">—</div></div>
+  </div>
+</div>
+
+<!-- ═══ SUMMARY ═══ -->
+<div id="sec-summary" class="section">
+  <div class="page-header">
+    <div class="page-title">AI Executive Summary</div>
+    <div class="page-sub">Boardroom-ready briefing for the Microsoft CMO — includes need state, competitor threats, and retention ROI</div>
+  </div>
+  <div class="kpi-grid" id="sum-kpis">
+    <div class="kpi" style="--accent:var(--red)"><div class="kpi-label">ARR at Risk</div><div class="kpi-value" id="s-arr">—</div></div>
+    <div class="kpi" style="--accent:var(--amber)"><div class="kpi-label">Competitor Campaigns</div><div class="kpi-value" id="s-camps">—</div></div>
+    <div class="kpi" style="--accent:var(--ms-blue)"><div class="kpi-label">Top Threat</div><div class="kpi-value" id="s-threat" style="font-size:18px">—</div></div>
+    <div class="kpi" style="--accent:var(--ms-green)"><div class="kpi-label">Save Potential</div><div class="kpi-value" id="s-save">—</div></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr">
+      <div><div style="font-size:10px;letter-spacing:2px;color:var(--ms-blue);font-weight:700">AI-GENERATED EXECUTIVE BRIEFING</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">Azure OpenAI GPT · Automated prompt engineering · Need state + competitor data</div></div>
+      <button class="btn-primary" onclick="loadSummary()">Generate Summary <span id="sum-loader" class="loader hidden"></span></button>
+    </div>
+    <div class="exec-box" id="sum-out">Click "Generate Summary" to produce a boardroom-ready executive briefing.</div>
+  </div>
+</div>
+
+<!-- ═══ SURVEYS ═══ -->
+<div id="sec-surveys" class="section">
+  <div class="page-header">
+    <div class="page-title">Survey Insights</div>
+    <div class="page-sub">Customer satisfaction, pain points, and competitor awareness from survey data</div>
+  </div>
+  <div class="grid-2" id="survey-charts">
+    <div class="card"><div class="card-hdr"><div class="card-title">Switching Intent Distribution</div></div><canvas id="switchChart"></canvas></div>
+    <div class="card"><div class="card-hdr"><div class="card-title">Satisfaction Scores by Need State</div></div><canvas id="satChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-title">Customer Survey Responses</div></div>
+    <div class="tw"><table><thead><tr><th>Company</th><th>Need State</th><th>Satisfaction</th><th>Switch Intent</th><th>Pain Point</th><th>Competitor Awareness</th><th>Feedback</th></tr></thead>
+    <tbody id="survey-tbl"></tbody></table></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /layout -->
+
+<script>
+let OV={}, allUsers=[], nsData={}, charts={};
+const COMP_ICONS={Claude:'🟣',ChatGPT:'🟢','Gemini':'🔵',Perplexity:'🟠'};
+const CH_ICONS={email:'📧',push:'🔔',linkedin:'💼',sms:'📱',paid_retargeting:'🎯',teams_message:'💬'};
+const CH_LABELS={email:'Email',push:'Push',linkedin:'LinkedIn',sms:'SMS',paid_retargeting:'Retargeting',teams_message:'Teams'};
+const COLORS=['#00A4EF','#7FBA00','#F25022','#FFB900','#7C3AED','#00B4D8'];
+const NS_COLORS={'Content Creation':'#F25022','Data Analysis & Insights':'#FFB900','Code Generation & Development':'#7FBA00','Document Intelligence':'#00A4EF','Communication & Email Automation':'#7C3AED','Meeting & Collaboration Intelligence':'#00B4D8','Research Assistance':'#F97316','Customer Service Automation':'#10B981'};
+
+function dc(k){if(charts[k]){charts[k].destroy();delete charts[k]}}
+function fmt(n){return '$'+Number(n).toLocaleString()}
+function scoreColor(s){return s>=70?'var(--red)':s>=40?'var(--amber)':'var(--green)'}
+function threatBadge(t){const m={CRITICAL:'b-critical',HIGH:'b-high',MEDIUM:'b-medium',LOW:'b-low',NONE:'b-none'};return `<span class="badge ${m[t]||'b-none'}">${t||'NONE'}</span>`}
+function copts(){return{responsive:true,plugins:{legend:{display:false,labels:{color:'#7A9CC0',font:{size:11}}}},scales:{x:{ticks:{color:'#7A9CC0',font:{size:11}},grid:{color:'#1A3A6A'}},y:{ticks:{color:'#7A9CC0',font:{size:11}},grid:{color:'#1A3A6A'}}}}}
+
+function nav(el,sec){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('sec-'+sec).classList.add('active');
+  if(sec==='users')      loadUsers();
+  if(sec==='needstates') renderNeedStates();
+  if(sec==='campaigns')  renderCampaigns();
+  if(sec==='generate')   {loadUsers();populateSelect()}
+  if(sec==='summary')    fillSummaryKpis();
+  if(sec==='surveys')    renderSurveys();
+}
+
+async function loadOverview(){
+  const r=await fetch('/api/overview');
+  OV=await r.json();
+  document.getElementById('kpi-risk').textContent    = OV.at_risk;
+  document.getElementById('kpi-targeted').textContent= OV.targeted;
+  document.getElementById('kpi-arr').textContent     = fmt(OV.arr_at_risk);
+  document.getElementById('kpi-save').textContent    = fmt(OV.potential_save);
+  document.getElementById('risk-badge').textContent  = OV.at_risk;
+  document.getElementById('camp-badge').textContent  = (OV.campaigns||[]).length;
+
+  // top table
+  const tb=document.getElementById('top-tbl');
+  tb.innerHTML=(OV.top_users||[]).map(u=>`<tr>
+    <td><strong>${u.company}</strong></td>
+    <td><span class="ns-tag">${u.primary_need_state||'—'}</span></td>
+    <td><div class="score-wrap"><div class="score-bar"><div class="score-fill" style="width:${u.churn_score}%;background:${scoreColor(u.churn_score)}"></div></div><span style="color:${scoreColor(u.churn_score)};font-weight:600">${u.churn_score}</span></div></td>
+    <td style="color:var(--amber);font-weight:600">${fmt(u.mrr)}</td>
+    <td>${threatBadge(u.top_threat_level)}</td>
+    <td style="color:var(--ms-blue)">${u.campaign_count||0}</td>
+    <td><span class="badge b-${(u.priority||'low').toLowerCase()}">${u.priority||'LOW'}</span></td>
+  </tr>`).join('');
+
+  renderNsChart(OV.ns_distribution||{});
+  renderCompChart(OV.by_competitor||{});
+  renderBudgetChart(OV.budget_split||{});
+  renderMaturityChart(OV.by_maturity||{});
+}
+
+function renderNsChart(data){
+  dc('ns');
+  charts.ns=new Chart(document.getElementById('nsChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:Object.keys(data),datasets:[{data:Object.values(data),backgroundColor:Object.keys(data).map(k=>NS_COLORS[k]||'#00A4EF'),borderRadius:4}]},
+    options:{...copts(),plugins:{legend:{display:false}}}
+  });
+}
+function renderCompChart(data){
+  dc('comp');
+  charts.comp=new Chart(document.getElementById('compChart').getContext('2d'),{
+    type:'doughnut',
+    data:{labels:Object.keys(data),datasets:[{data:Object.values(data),backgroundColor:COLORS,borderWidth:0,hoverOffset:5}]},
+    options:{responsive:true,plugins:{legend:{display:true,position:'right',labels:{color:'#7A9CC0',font:{size:11},padding:10}}}}
+  });
+}
+function renderBudgetChart(data){
+  dc('budget');
+  charts.budget=new Chart(document.getElementById('budgetChart').getContext('2d'),{
+    type:'doughnut',
+    data:{labels:Object.keys(data).map(c=>CH_LABELS[c]||c),datasets:[{data:Object.values(data),backgroundColor:COLORS,borderWidth:0,hoverOffset:5}]},
+    options:{responsive:true,plugins:{legend:{display:true,position:'right',labels:{color:'#7A9CC0',font:{size:11},padding:10}}}}
+  });
+}
+function renderMaturityChart(data){
+  dc('maturity');
+  charts.maturity=new Chart(document.getElementById('maturityChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:Object.keys(data),datasets:[{data:Object.values(data),backgroundColor:COLORS,borderRadius:4}]},
+    options:{...copts(),plugins:{legend:{display:false}}}
+  });
+}
+
+// Need States
+async function renderNeedStates(){
+  if(!nsData.customers){const r=await fetch('/api/need-states');nsData=await r.json()}
+  const cards=document.getElementById('ns-cards');
+  const dist=nsData.distribution||{};
+  cards.innerHTML=Object.entries(dist).map(([ns,count])=>{
+    const risk=Math.round((count/nsData.customers.length)*100);
+    return`<div class="ns-card">
+      <div class="ns-name">${ns}</div>
+      <div class="ns-count">${count}</div>
+      <div class="ns-sub">customers</div>
+      <div class="ns-risk-bar"><div class="ns-risk-fill" style="width:${risk}%;background:${NS_COLORS[ns]||'#00A4EF'}"></div></div>
+    </div>`}).join('');
+  renderNSTbl(nsData.customers||[]);
+}
+function renderNSTbl(data){
+  const tb=document.getElementById('ns-tbl');
+  tb.innerHTML=data.map(c=>`<tr>
+    <td style="color:var(--dim)">${c.customer_id}</td>
+    <td><strong>${c.company}</strong></td>
+    <td style="color:var(--muted)">${c.industry}</td>
+    <td><span style="color:${NS_COLORS[c.primary_need_state]||'var(--ms-blue)'};font-weight:600">${c.primary_need_state}</span></td>
+    <td>${(c.all_need_states||[]).map(n=>`<span class="ns-tag" style="margin:1px">${n}</span>`).join('')}</td>
+    <td><span class="badge b-blue">${c.survey_ai_maturity||'—'}</span></td>
+    <td>${getIntentBadge(c.survey_switching_intent)}</td>
+    <td style="color:${c.survey_satisfaction>=7?'var(--green)':c.survey_satisfaction>=5?'var(--amber)':'var(--red)'};font-weight:600">${c.survey_satisfaction||'—'}/10</td>
+    <td style="color:var(--amber)">${fmt(c.mrr)}</td>
+  </tr>`).join('');
+}
+function filterNS(q){
+  if(!nsData.customers)return;
+  const f=q?nsData.customers.filter(c=>c.company.toLowerCase().includes(q.toLowerCase())):nsData.customers;
+  renderNSTbl(f);
+}
+function getIntentBadge(intent){
+  const m={'Very High':'b-critical','High':'b-high','Medium':'b-medium','Low':'b-low','Very Low':'b-none'};
+  return `<span class="badge ${m[intent]||'b-none'}">${intent||'—'}</span>`;
+}
+
+// Campaigns
+function renderCampaigns(){
+  const camps=OV.campaigns||[];
+  const grid=document.getElementById('camp-cards');
+  grid.innerHTML=camps.map(c=>`
+    <div class="camp-card ${c.threat_level}">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:22px">${COMP_ICONS[c.competitor]||'⚡'}</span>
+        <div>
+          <div class="comp-name">${c.competitor}</div>
+          <div class="comp-type">${c.campaign_type} · ${c.date} ${c.scraped?'<span style="color:var(--green);font-size:9px">● LIVE</span>':'<span style="color:var(--muted);font-size:9px">● MOCK</span>'}</div>
+        </div>
+        <div style="margin-left:auto">${threatBadge(c.threat_level)}</div>
+      </div>
+      <div class="comp-headline">${c.headline}</div>
+      ${c.offer?`<div class="comp-offer">🎁 ${c.offer}</div>`:''}
+      <div style="font-size:11px;color:var(--red);margin-bottom:6px">⚠ ${c.microsoft_risk}</div>
+      <div class="comp-ns">${(c.target_need_states||[]).map(n=>`<span class="ns-tag">${n}</span>`).join('')}</div>
+      <div class="threat-bar"><div class="threat-fill"></div></div>
+    </div>`).join('');
+}
+
+// Users
+async function loadUsers(){
+  if(allUsers.length){renderUsersTbl(allUsers);return}
+  const r=await fetch('/api/users');
+  allUsers=await r.json();
+  renderUsersTbl(allUsers);
+}
+function renderUsersTbl(data){
+  const tb=document.getElementById('users-tbl');
+  tb.innerHTML=data.map(u=>`<tr>
+    <td style="color:var(--dim)">${u.customer_id}</td>
+    <td><strong>${u.company}</strong></td>
+    <td><span style="color:${NS_COLORS[u.primary_need_state]||'var(--ms-blue)'};font-size:11px">${u.primary_need_state||'—'}</span></td>
+    <td><span class="badge b-blue">${u.plan}</span></td>
+    <td><div class="score-wrap"><div class="score-bar"><div class="score-fill" style="width:${u.churn_score}%;background:${scoreColor(u.churn_score)}"></div></div><span style="color:${scoreColor(u.churn_score)};font-weight:600">${u.churn_score}</span></div></td>
+    <td style="color:var(--amber);font-weight:600">${fmt(u.mrr)}</td>
+    <td>${u.top_threat_competitor?`<span style="color:var(--red)">${COMP_ICONS[u.top_threat_competitor]||''} ${u.top_threat_competitor}</span>`:'—'}</td>
+    <td style="color:var(--ms-blue)">${u.campaign_count||0} campaigns</td>
+    <td>${getIntentBadge(u.survey_switching_intent)}</td>
+    <td><button style="padding:3px 9px;font-size:10px;background:var(--card2);color:var(--ms-blue);border:1px solid var(--ms-blue);border-radius:5px;cursor:pointer" onclick="quickGen('${u.customer_id}')">Generate ↗</button></td>
+  </tr>`).join('');
+}
+function filterUsers(q){
+  const f=q?allUsers.filter(u=>u.company.toLowerCase().includes(q.toLowerCase())||u.customer_id.toLowerCase().includes(q.toLowerCase())):allUsers;
+  renderUsersTbl(f);
+}
+
+// Generate
+function populateSelect(){
+  const s=document.getElementById('sel-cust');
+  s.innerHTML='<option value="">— Select at-risk customer —</option>'+
+    allUsers.map(u=>`<option value="${u.customer_id}">${u.customer_id} — ${u.company} (Score:${u.churn_score})</option>`).join('');
+}
+function showCustDetail(id){
+  const u=allUsers.find(x=>x.customer_id===id);
+  const el=document.getElementById('cust-detail');
+  if(!u){el.classList.add('hidden');return}
+  el.classList.remove('hidden');
+  document.getElementById('cust-detail-grid').innerHTML=[
+    ['Need State',u.primary_need_state||'—'],
+    ['Plan',u.plan],['MRR',fmt(u.mrr)],
+    ['Churn Score',u.churn_score+'/100'],
+    ['Top Threat',u.top_threat_competitor||'None'],
+    ['Campaigns Targeting',u.campaign_count||0],
+    ['Switch Intent',u.survey_switching_intent||'—'],
+    ['AI Maturity',u.survey_ai_maturity||'—'],
+  ].map(([k,v])=>`<div class="detail-row"><span class="detail-key">${k}</span><span class="detail-val">${v}</span></div>`).join('');
+}
+async function doGenerate(){
+  const id=document.getElementById('sel-cust').value;
+  const ch=document.getElementById('sel-chan').value||null;
+  if(!id){alert('Please select a customer.');return}
+  const loader=document.getElementById('gen-loader');
+  loader.classList.remove('hidden');
+  document.getElementById('content-out').textContent='Generating personalised Microsoft retention content...';
+  document.getElementById('prompt-out').textContent='Auto-building prompt from need state + competitor threat + survey data...';
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_id:id,channel:ch})});
+    const d=await r.json();
+    loader.classList.add('hidden');
+    if(d.error){document.getElementById('content-out').textContent='⚠ Error: '+d.error}
+    else{
+      document.getElementById('prompt-out').textContent=d.prompt_used;
+      document.getElementById('content-out').textContent=d.content;
+      const meta=document.getElementById('gen-meta');meta.classList.remove('hidden');
+      document.getElementById('m-chan').textContent=(CH_ICONS[d.channel]||'')+' '+(CH_LABELS[d.channel]||d.channel);
+      document.getElementById('m-score').textContent=d.churn_score;
+      document.getElementById('m-mrr').textContent=fmt(d.mrr);
+      document.getElementById('m-threat').textContent=(COMP_ICONS[d.top_threat]||'')+ ' '+(d.top_threat||'—');
+    }
+  }catch(e){loader.classList.add('hidden');document.getElementById('content-out').textContent='⚠ '+e.message}
+}
+function quickGen(id){
+  nav(document.querySelector('[onclick*=generate]'),'generate');
+  setTimeout(()=>{const s=document.getElementById('sel-cust');s.value=id;showCustDetail(id)},100);
+}
+
+// Summary
+function fillSummaryKpis(){
+  if(!OV.arr_at_risk)return;
+  document.getElementById('s-arr').textContent=fmt(OV.arr_at_risk);
+  document.getElementById('s-camps').textContent=(OV.campaigns||[]).length;
+  document.getElementById('s-save').textContent=fmt(OV.potential_save);
+  const top=Object.entries(OV.by_competitor||{}).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('s-threat').textContent=top?(COMP_ICONS[top[0]]||'')+' '+top[0]:'—';
+}
+async function loadSummary(){
+  const loader=document.getElementById('sum-loader');
+  loader.classList.remove('hidden');
+  document.getElementById('sum-out').textContent='Generating executive briefing...';
+  try{const r=await fetch('/api/executive-summary');const d=await r.json();loader.classList.add('hidden');document.getElementById('sum-out').textContent=d.summary||'Error: '+d.error}
+  catch(e){loader.classList.add('hidden');document.getElementById('sum-out').textContent='⚠ '+e.message}
+}
+
+// Surveys
+async function renderSurveys(){
+  if(!nsData.customers){const r=await fetch('/api/need-states');nsData=await r.json()}
+  const customers=nsData.customers||[];
+  // switching intent
+  const si={};customers.forEach(c=>{const k=c.survey_switching_intent||'Unknown';si[k]=(si[k]||0)+1});
+  dc('switch');
+  charts.switch=new Chart(document.getElementById('switchChart').getContext('2d'),{
+    type:'bar',data:{labels:Object.keys(si),datasets:[{data:Object.values(si),backgroundColor:['#EF4444','#F59E0B','#00B4D8','#10B981','#7A9CC0','#94A3B8'],borderRadius:4}]},
+    options:{...copts(),plugins:{legend:{display:false}}}
+  });
+  // satisfaction by need state
+  const ns_sat={};customers.forEach(c=>{
+    const k=c.primary_need_state||'Unknown';
+    if(!ns_sat[k])ns_sat[k]=[];
+    if(c.survey_satisfaction)ns_sat[k].push(c.survey_satisfaction);
+  });
+  const ns_avg=Object.entries(ns_sat).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]);
+  dc('sat');
+  charts.sat=new Chart(document.getElementById('satChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:ns_avg.map(x=>x[0]),datasets:[{data:ns_avg.map(x=>x[1].toFixed(1)),backgroundColor:ns_avg.map(x=>NS_COLORS[x[0]]||'#00A4EF'),borderRadius:4}]},
+    options:{...copts(),plugins:{legend:{display:false}}}
+  });
+  // survey table
+  const tb=document.getElementById('survey-tbl');
+  tb.innerHTML=customers.map(c=>`<tr>
+    <td><strong>${c.company}</strong></td>
+    <td><span style="color:${NS_COLORS[c.primary_need_state]||'var(--ms-blue)'};font-size:11px">${c.primary_need_state}</span></td>
+    <td style="color:${c.survey_satisfaction>=7?'var(--green)':c.survey_satisfaction>=5?'var(--amber)':'var(--red)'};font-weight:600">${c.survey_satisfaction||'—'}/10</td>
+    <td>${getIntentBadge(c.survey_switching_intent)}</td>
+    <td style="font-size:11px;color:var(--muted);max-width:180px">${c.survey_pain_point||'—'}</td>
+    <td style="font-size:11px;color:var(--red)">${c.survey_competitor||'—'}</td>
+    <td style="font-size:11px;color:var(--muted);max-width:180px;font-style:italic">"${c.survey_open_feedback||'—'}"</td>
+  </tr>`).join('');
+}
+
+// init
+loadOverview();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+customer_id,company,industry,plan,mrr,tenure_months,copilot_usage_score,m365_usage_score,azure_usage_score,teams_usage_score,feature_last_used,days_since_login,support_tickets,nps_score,primary_use_case,company_size,region,budget_cycle
+MSFT-1001,Contoso Pharma,Healthcare,Enterprise,4999,24,82,90,75,88,Copilot for Word,3,1,9,Document Summarisation,5000+,North America,Q1
+MSFT-1002,Fabrikam Finance,FinTech,Business,1999,18,45,70,30,60,Copilot for Excel,12,3,6,Data Analysis,500-2000,Europe,Q2
+MSFT-1003,Northwind Retail,Retail,Enterprise,2999,36,30,55,20,40,Copilot for Teams,21,6,4,Meeting Summaries,1000-5000,Asia Pacific,Q3
+MSFT-1004,Adventure Works,Manufacturing,Business,999,8,60,65,45,72,Copilot for Outlook,5,2,8,Email Drafting,200-500,North America,Q2
+MSFT-1005,Tailspin Toys,Education,Starter,299,4,20,40,10,30,Copilot for Word,30,8,3,Content Creation,50-200,Europe,Q4
+MSFT-1006,Woodgrove Bank,Banking,Enterprise,4999,42,88,95,85,92,Azure OpenAI,2,0,10,Code Generation,5000+,North America,Q1
+MSFT-1007,Lucerne Publishing,Media,Business,1499,14,35,50,15,45,Copilot for PowerPoint,18,5,5,Presentation Creation,200-500,Europe,Q3
+MSFT-1008,Datum Corp,Technology,Enterprise,3999,30,72,80,90,85,Azure OpenAI,4,1,9,Code Generation,2000-5000,North America,Q2
+MSFT-1009,Proseware Inc,Consulting,Business,1999,22,55,68,40,75,Copilot for Teams,8,2,7,Meeting Summaries,500-2000,Asia Pacific,Q1
+MSFT-1010,Coho Vineyard,Agriculture,Starter,399,6,15,35,5,20,Copilot for Word,45,10,2,Content Creation,50-200,Europe,Q4
+MSFT-1011,Alpine Ski House,Hospitality,Business,799,10,40,55,25,50,Copilot for Outlook,14,4,6,Email Drafting,200-500,North America,Q3
+MSFT-1012,Bellows College,Education,Enterprise,2499,28,65,75,50,80,Copilot for Teams,7,1,8,Research Assistance,1000-5000,North America,Q2
+MSFT-1013,Blue Yonder Airlines,Transportation,Enterprise,4999,48,90,92,80,95,Azure OpenAI,1,0,10,Customer Service Automation,5000+,Asia Pacific,Q1
+MSFT-1014,City Power Light,Energy,Business,1499,16,48,60,35,55,Copilot for Excel,16,3,6,Data Analysis,500-2000,North America,Q2
+MSFT-1015,Graphic Design Inst,Creative,Starter,499,5,25,45,12,35,Copilot for PowerPoint,25,7,4,Content Creation,50-200,Europe,Q3
+MSFT-1016,Humongous Insurance,Insurance,Enterprise,3499,32,70,82,65,78,Azure OpenAI,6,1,8,Document Summarisation,2000-5000,North America,Q1
+MSFT-1017,Litware Inc,Technology,Business,1999,20,50,62,42,68,Copilot for Teams,11,3,7,Code Generation,500-2000,Europe,Q2
+MSFT-1018,Margie Travel,Hospitality,Starter,299,3,12,30,8,22,Copilot for Word,38,9,3,Content Creation,50-200,Asia Pacific,Q4
+MSFT-1019,Relecloud,SaaS,Enterprise,4999,38,85,88,92,90,Azure OpenAI,2,0,9,Code Generation,2000-5000,North America,Q1
+MSFT-1020,Trey Research,Research,Business,1499,26,58,70,55,72,Copilot for Teams,9,2,8,Research Assistance,500-2000,Europe,Q3

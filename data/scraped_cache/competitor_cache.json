@@ -1,0 +1,372 @@
+{
+  "cached_at": "2026-04-30T07:13:07.693068",
+  "lookback_days": 60,
+  "total": 17,
+  "scrape_summary": {
+    "Claude": {
+      "status": "mock",
+      "count": 4
+    },
+    "ChatGPT": {
+      "status": "mock",
+      "count": 3
+    },
+    "Gemini": {
+      "status": "live",
+      "count": 8
+    },
+    "Perplexity": {
+      "status": "mock",
+      "count": 2
+    }
+  },
+  "campaigns": [
+    {
+      "competitor": "ChatGPT",
+      "vendor": "OpenAI",
+      "campaign_type": "Feature Launch",
+      "headline": "ChatGPT Advanced Data Analysis — live Excel uploads with automated formula generation and chart creation",
+      "detail": "OpenAI updated Advanced Data Analysis to directly handle Excel files with formula generation, pivot tables, and chart output — direct attack on Microsoft Copilot for Excel.",
+      "target_need_states": [
+        "Data Analysis & Insights"
+      ],
+      "threat_level": "HIGH",
+      "offer": "ChatGPT Plus at 50% off first 3 months — $10/month",
+      "channel": "Product page + Twitter + Email",
+      "microsoft_risk": "Direct feature parity attack on Copilot for Excel. Cheaper, easier, no M365 required.",
+      "date": "2026-04-27",
+      "source": "openai.com/blog",
+      "scraped": false,
+      "days_ago": 3,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Claude",
+      "vendor": "Anthropic",
+      "campaign_type": "Product Launch",
+      "headline": "Claude 4 Opus — 200K context window, best-in-class document and PDF analysis for enterprise teams",
+      "detail": "Anthropic launched Claude 4 Opus with 200K token context specifically marketed at enterprise document workflows, directly competing with Microsoft Copilot for Word and SharePoint Copilot.",
+      "target_need_states": [
+        "Document Intelligence",
+        "Research Assistance",
+        "Content Creation"
+      ],
+      "threat_level": "HIGH",
+      "offer": "Free 30-day enterprise trial — no credit card required",
+      "channel": "Blog + LinkedIn + Email",
+      "microsoft_risk": "Direct attack on Copilot for Word users. 200K context exceeds Copilot document limits.",
+      "date": "2026-04-25",
+      "source": "anthropic.com/news",
+      "scraped": false,
+      "days_ago": 5,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Claude",
+      "vendor": "Anthropic",
+      "campaign_type": "Pricing Change",
+      "headline": "Anthropic cuts Claude Pro pricing 30% — now $14/month, cheaper than Microsoft 365 Copilot add-on",
+      "detail": "Anthropic reduced Claude Pro pricing to $14/month vs Microsoft Copilot add-on at $30/month, targeting SMB and Starter plan customers.",
+      "target_need_states": [
+        "Content Creation",
+        "Communication & Email Automation",
+        "Document Intelligence"
+      ],
+      "threat_level": "HIGH",
+      "offer": "30% price cut — $14/month vs Microsoft Copilot add-on $30/month",
+      "channel": "Email + Social + Paid search",
+      "microsoft_risk": "Price gap now significant for SMB customers who primarily use Copilot for writing tasks.",
+      "date": "2026-03-29",
+      "source": "anthropic.com/news",
+      "scraped": false,
+      "days_ago": 32,
+      "within_lookback": true
+    },
+    {
+      "competitor": "ChatGPT",
+      "vendor": "OpenAI",
+      "campaign_type": "Comparison Campaign",
+      "headline": "Why 50,000 teams switched from Microsoft Copilot to ChatGPT — new case study series",
+      "detail": "OpenAI launched direct comparison campaign with case studies from companies that switched from Microsoft Copilot, citing better output quality and lower total cost.",
+      "target_need_states": [
+        "Content Creation",
+        "Communication & Email Automation",
+        "Data Analysis & Insights"
+      ],
+      "threat_level": "HIGH",
+      "offer": "Free migration support + 60-day trial for Microsoft Copilot users",
+      "channel": "LinkedIn ads + Google ads",
+      "microsoft_risk": "Directly poaching Microsoft customers. Bidding on Microsoft Copilot alternative keywords.",
+      "date": "2026-03-20",
+      "source": "openai.com/blog",
+      "scraped": false,
+      "days_ago": 41,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "10 more announcements from Google Workspace at Cloud Next ‘26",
+      "detail": "By Yulie Kwon Kim • 5-minute read",
+      "target_need_states": [
+        "Meeting & Collaboration Intelligence",
+        "Communication & Email Automation",
+        "Code Generation & Development"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://workspace.google.com/blog/",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:02.718044",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "Workspace Drop: New easy ways to create and share videos with AI in Google Vids",
+      "detail": "By The Google Workspace Team  • 3-minute read",
+      "target_need_states": [
+        "Meeting & Collaboration Intelligence",
+        "Communication & Email Automation",
+        "Content Creation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://workspace.google.com/blog/",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:02.718111",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Perplexity",
+      "vendor": "Perplexity AI",
+      "campaign_type": "Feature Launch",
+      "headline": "Perplexity Pro — PubMed, arXiv, Semantic Scholar native integration for academic and enterprise research",
+      "detail": "Perplexity launched native integrations with academic databases, directly addressing the gap Microsoft Copilot survey respondents identified as top pain point.",
+      "target_need_states": [
+        "Research Assistance"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Annual plan 30% discount for academic institutions — $120/year",
+      "channel": "Academic email lists + Twitter + LinkedIn",
+      "microsoft_risk": "Filling the research gap that Microsoft Copilot survey respondents flagged as their top pain point.",
+      "date": "2026-04-22",
+      "source": "blog.perplexity.ai",
+      "scraped": false,
+      "days_ago": 8,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Claude",
+      "vendor": "Anthropic",
+      "campaign_type": "Developer Campaign",
+      "headline": "Claude API — repository-level context understanding. Explicit GitHub Copilot alternative positioning.",
+      "detail": "Anthropic launched developer campaign offering Claude API with repo-level context, explicitly positioning as GitHub Copilot alternative with $5 free credit offer.",
+      "target_need_states": [
+        "Code Generation & Development"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "$5 free API credits for teams evaluating GitHub Copilot alternatives",
+      "channel": "GitHub + Hacker News + Dev.to",
+      "microsoft_risk": "Targeting GitHub Copilot and Azure OpenAI developer users directly.",
+      "date": "2026-04-12",
+      "source": "anthropic.com/news",
+      "scraped": false,
+      "days_ago": 18,
+      "within_lookback": true
+    },
+    {
+      "competitor": "ChatGPT",
+      "vendor": "OpenAI",
+      "campaign_type": "Enterprise Campaign",
+      "headline": "ChatGPT Enterprise — SOC 2 Type II certified, no training on your data, custom GPTs for teams",
+      "detail": "OpenAI expanded ChatGPT Enterprise with compliance certifications and custom GPT builder, targeting Microsoft enterprise security argument.",
+      "target_need_states": [
+        "Code Generation & Development",
+        "Document Intelligence",
+        "Customer Service Automation"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Enterprise demo + 30-day pilot program",
+      "channel": "LinkedIn + Sales outreach + Industry conferences",
+      "microsoft_risk": "Eroding Microsoft enterprise security advantage — OpenAI now matching compliance claims.",
+      "date": "2026-04-05",
+      "source": "openai.com/blog",
+      "scraped": false,
+      "days_ago": 25,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Perplexity",
+      "vendor": "Perplexity AI",
+      "campaign_type": "Enterprise Campaign",
+      "headline": "Perplexity Enterprise Pro — internal knowledge base search with real-time web grounding",
+      "detail": "Perplexity launched enterprise tier combining internal document search with real-time web research, positioning as smarter alternative to Microsoft Copilot for knowledge workers.",
+      "target_need_states": [
+        "Research Assistance",
+        "Document Intelligence",
+        "Data Analysis & Insights"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Enterprise pilot — 25 seats free for 60 days",
+      "channel": "LinkedIn + Direct sales + Product Hunt",
+      "microsoft_risk": "Targeting knowledge workers who use Copilot for research and document analysis.",
+      "date": "2026-03-17",
+      "source": "blog.perplexity.ai",
+      "scraped": false,
+      "days_ago": 44,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Claude",
+      "vendor": "Anthropic",
+      "campaign_type": "Feature Launch",
+      "headline": "Claude for Teams — shared workspaces and collaborative AI for teams of 5-50 now in beta",
+      "detail": "Anthropic launched team workspaces for Claude, shared conversations and outputs, directly targeting Microsoft Teams + Copilot collaboration use case.",
+      "target_need_states": [
+        "Meeting & Collaboration Intelligence",
+        "Content Creation",
+        "Document Intelligence"
+      ],
+      "threat_level": "MEDIUM",
+      "offer": "Beta access priority onboarding for teams",
+      "channel": "LinkedIn + Email + Product Hunt",
+      "microsoft_risk": "Shared workspace feature competes directly with Microsoft Teams Copilot collaboration.",
+      "date": "2026-03-13",
+      "source": "anthropic.com/news",
+      "scraped": false,
+      "days_ago": 48,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "AI Impact Summit 2026: How we’re partnering to make AI work for everyone",
+      "detail": "An overview of Google’s new global partnerships and funding announcements at the AI Impact Summit in India.",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://blog.google/technology/ai/",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:00.764985",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "You can now easily generate files in Gemini.",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://blog.google/technology/ai/",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:00.765002",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "Find out what’s new in the Gemini app in April's Gemini Drop.",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://blog.google/technology/ai/",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:00.765013",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Product Launch",
+      "headline": "New ways to create personalized images in the Gemini app",
+      "detail": "",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://blog.google/technology/ai/",
+      "date": "2026-04-30",
+      "source": "https://blog.google/technology/ai/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:00.765022",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "What chess can teach leaders about AI enablement",
+      "detail": "By Pat McCarthy • 4-minute read",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://workspace.google.com/blog/",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:02.718072",
+      "days_ago": 0,
+      "within_lookback": true
+    },
+    {
+      "competitor": "Gemini",
+      "vendor": "Google",
+      "campaign_type": "Feature Launch",
+      "headline": "Scale AI adoption with AI Boost Bootcamp",
+      "detail": "By Deanne Chen • 2-minute read",
+      "target_need_states": [
+        "Content Creation"
+      ],
+      "threat_level": "LOW",
+      "offer": "",
+      "channel": "Web",
+      "microsoft_risk": "Live content on https://workspace.google.com/blog/",
+      "date": "2026-04-30",
+      "source": "https://workspace.google.com/blog/",
+      "scraped": true,
+      "scraped_at": "2026-04-30T07:13:02.718093",
+      "days_ago": 0,
+      "within_lookback": true
+    }
+  ]
+}
